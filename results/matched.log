@@ -1,0 +1,424 @@
+✓ Initialized. View run at 
+https://modal.com/apps/buiquangphuong941/main/ap-OziRPQJ1wCzvEQ8WDR31jB
+✓ Created objects.
+├── 🔨 Created mount E:\MIDL_2\code\modal_app.py
+├── 🔨 Created mount E:\MIDL_2\code\metrics.py
+├── 🔨 Created mount E:\MIDL_2\code\losses.py
+└── 🔨 Created function run.
+/usr/local/lib/python3.12/site-packages/albumentations/core/validation.py:114: UserWarning: ShiftScaleRotate is a special case of Affine transform. Please use Affine transform instead.
+  original_init(self, **validated_kwargs)
+/usr/local/lib/python3.12/site-packages/albumentations/core/validation.py:114: UserWarning: ShiftScaleRotate is a special case of Affine transform. Please use Affine transform instead.
+  original_init(self, **validated_kwargs)
+/usr/local/lib/python3.12/site-packages/albumentations/core/validation.py:114: UserWarning: ShiftScaleRotate is a special case of Affine transform. Please use Affine transform instead.
+  original_init(self, **validated_kwargs)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/root/modal_app.py:52: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  if ep % 10 == 0 or ep == E - 1: print(cfg['tag'], 'ep', ep, 'loss', round(float(loss), 4), 'ep_secs', round(time.time() - te, 1), flush=True)
+matched_busi_unet_bbox_l1.0_K2_s0 ep 0 loss 1.985 ep_secs 3.4
+/root/modal_app.py:52: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  if ep % 10 == 0 or ep == E - 1: print(cfg['tag'], 'ep', ep, 'loss', round(float(loss), 4), 'ep_secs', round(time.time() - te, 1), flush=True)
+matched_busi_unet_dice_bce_l0_K16_s0 ep 0 loss 1.8098 ep_secs 3.3
+/root/modal_app.py:52: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  if ep % 10 == 0 or ep == E - 1: print(cfg['tag'], 'ep', ep, 'loss', round(float(loss), 4), 'ep_secs', round(time.time() - te, 1), flush=True)
+matched_busi_unet_boundary_l0.5_K16_s0 ep 0 loss 1.9019 ep_secs 5.3
+/usr/local/lib/python3.12/site-packages/albumentations/core/validation.py:114: UserWarning: ShiftScaleRotate is a special case of Affine transform. Please use Affine transform instead.
+  original_init(self, **validated_kwargs)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/root/modal_app.py:51: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  loss = F.smooth_l1_loss(lg.float(), y, beta=0.1) if isreg else crit(lg.float(), y); opt.zero_grad(set_to_none=True); scaler.scale(loss).backward(); scaler.step(opt); scaler.update(); sch.step()
+/root/modal_app.py:52: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  if ep % 10 == 0 or ep == E - 1: print(cfg['tag'], 'ep', ep, 'loss', round(float(loss), 4), 'ep_secs', round(time.time() - te, 1), flush=True)
+matched_busi_unet_directional_l4.0_K16_s0 ep 0 loss 2.7209 ep_secs 5.9
+matched_busi_unet_dice_bce_l0_K16_s0 ep 10 loss 0.5318 ep_secs 2.0
+matched_busi_unet_bbox_l1.0_K2_s0 ep 10 loss 0.7173 ep_secs 2.0
+/usr/local/lib/python3.12/site-packages/albumentations/core/validation.py:114: UserWarning: ShiftScaleRotate is a special case of Affine transform. Please use Affine transform instead.
+  original_init(self, **validated_kwargs)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/root/modal_app.py:51: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  loss = F.smooth_l1_loss(lg.float(), y, beta=0.1) if isreg else crit(lg.float(), y); opt.zero_grad(set_to_none=True); scaler.scale(loss).backward(); scaler.step(opt); scaler.update(); sch.step()
+/root/modal_app.py:52: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  if ep % 10 == 0 or ep == E - 1: print(cfg['tag'], 'ep', ep, 'loss', round(float(loss), 4), 'ep_secs', round(time.time() - te, 1), flush=True)
+matched_busi_unet_directional2_l4.0_K16_s0 ep 0 loss 3.5821 ep_secs 6.9
+matched_busi_unet_dice_bce_l0_K16_s0 ep 20 loss 0.4913 ep_secs 2.0
+matched_busi_unet_bbox_l1.0_K2_s0 ep 20 loss 0.6008 ep_secs 2.0
+matched_busi_unet_boundary_l0.5_K16_s0 ep 10 loss 0.6193 ep_secs 4.0
+matched_busi_unet_dice_bce_l0_K16_s0 ep 30 loss 0.319 ep_secs 2.0
+matched_busi_unet_bbox_l1.0_K2_s0 ep 30 loss 0.3363 ep_secs 2.0
+matched_busi_unet_directional_l4.0_K16_s0 ep 10 loss 0.9782 ep_secs 4.7
+matched_busi_unet_dice_bce_l0_K16_s0 ep 40 loss 0.2457 ep_secs 2.0
+matched_busi_unet_bbox_l1.0_K2_s0 ep 40 loss 0.2799 ep_secs 2.0
+matched_busi_unet_boundary_l0.5_K16_s0 ep 20 loss 0.6033 ep_secs 4.0
+matched_busi_unet_directional2_l4.0_K16_s0 ep 10 loss 1.2777 ep_secs 5.4
+matched_busi_unet_dice_bce_l0_K16_s0 ep 50 loss 0.2376 ep_secs 2.0
+matched_busi_unet_bbox_l1.0_K2_s0 ep 50 loss 0.2619 ep_secs 2.1
+matched_busi_unet_directional_l4.0_K16_s0 ep 20 loss 0.71 ep_secs 4.7
+matched_busi_unet_dice_bce_l0_K16_s0 ep 59 loss 0.2681 ep_secs 2.0
+matched_busi_unet_bbox_l1.0_K2_s0 ep 59 loss 0.2986 ep_secs 2.0
+matched_busi_unet_boundary_l0.5_K16_s0 ep 30 loss 0.3271 ep_secs 4.1
+matched_busi_unet_dice_neg_l0_K16_s0 ep 0 loss 2.2577 ep_secs 2.1
+DONE matched_busi_unet_dice_bce_l0_K16_s0 143
+/root/modal_app.py:51: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  loss = F.smooth_l1_loss(lg.float(), y, beta=0.1) if isreg else crit(lg.float(), y); opt.zero_grad(set_to_none=True); scaler.scale(loss).backward(); scaler.step(opt); scaler.update(); sch.step()
+matched_busi_unet_directional3_l4.0_K16_s0 ep 0 loss 4.278 ep_secs 2.3
+matched_busi_unet_directional2_l4.0_K16_s0 ep 20 loss 1.3316 ep_secs 6.0
+matched_busi_unet_directional_l4.0_K16_s0 ep 30 loss 0.5641 ep_secs 4.7
+matched_busi_unet_dice_neg_l0_K16_s0 ep 10 loss 0.8453 ep_secs 2.0
+matched_busi_unet_boundary_l0.5_K16_s0 ep 40 loss 0.2632 ep_secs 4.0
+matched_busi_unet_directional3_l4.0_K16_s0 ep 10 loss 1.8931 ep_secs 2.2
+matched_busi_unet_dice_neg_l0_K16_s0 ep 20 loss 0.7635 ep_secs 2.0
+matched_busi_unet_directional3_l4.0_K16_s0 ep 20 loss 1.2569 ep_secs 2.2
+matched_busi_unet_dice_neg_l0_K16_s0 ep 30 loss 0.5537 ep_secs 2.0
+matched_busi_unet_boundary_l0.5_K16_s0 ep 50 loss 0.2359 ep_secs 4.0
+matched_busi_unet_directional2_l4.0_K16_s0 ep 30 loss 0.8652 ep_secs 5.7
+matched_busi_unet_directional_l4.0_K16_s0 ep 40 loss 0.4504 ep_secs 4.7
+matched_busi_unet_directional3_l4.0_K16_s0 ep 30 loss 0.8548 ep_secs 2.2
+matched_busi_unet_dice_neg_l0_K16_s0 ep 40 loss 0.4606 ep_secs 2.0
+/usr/local/lib/python3.12/site-packages/albumentations/core/validation.py:114: UserWarning: ShiftScaleRotate is a special case of Affine transform. Please use Affine transform instead.
+  original_init(self, **validated_kwargs)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/usr/local/lib/python3.12/site-packages/albumentations/core/validation.py:114: UserWarning: ShiftScaleRotate is a special case of Affine transform. Please use Affine transform instead.
+  original_init(self, **validated_kwargs)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+matched_busi_unet_directional3_l4.0_K16_s0 ep 40 loss 0.7523 ep_secs 2.2
+/root/modal_app.py:52: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  if ep % 10 == 0 or ep == E - 1: print(cfg['tag'], 'ep', ep, 'loss', round(float(loss), 4), 'ep_secs', round(time.time() - te, 1), flush=True)
+matched_busi_unet_dice_bce_l0_K16_s1 ep 0 loss 1.6073 ep_secs 3.2
+/root/modal_app.py:52: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  if ep % 10 == 0 or ep == E - 1: print(cfg['tag'], 'ep', ep, 'loss', round(float(loss), 4), 'ep_secs', round(time.time() - te, 1), flush=True)
+matched_busi_unet_boundary_l0.5_K16_s1 ep 0 loss 1.6528 ep_secs 6.9
+matched_busi_unet_boundary_l0.5_K16_s0 ep 59 loss 0.2634 ep_secs 4.0
+/usr/local/lib/python3.12/site-packages/albumentations/core/validation.py:114: UserWarning: ShiftScaleRotate is a special case of Affine transform. Please use Affine transform instead.
+  original_init(self, **validated_kwargs)
+/usr/local/lib/python3.12/site-packages/albumentations/core/validation.py:114: UserWarning: ShiftScaleRotate is a special case of Affine transform. Please use Affine transform instead.
+  original_init(self, **validated_kwargs)
+/usr/local/lib/python3.12/site-packages/albumentations/core/validation.py:114: UserWarning: ShiftScaleRotate is a special case of Affine transform. Please use Affine transform instead.
+  original_init(self, **validated_kwargs)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+matched_busi_unet_dice_neg_l0_K16_s0 ep 50 loss 0.4091 ep_secs 2.0
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/root/modal_app.py:51: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  loss = F.smooth_l1_loss(lg.float(), y, beta=0.1) if isreg else crit(lg.float(), y); opt.zero_grad(set_to_none=True); scaler.scale(loss).backward(); scaler.step(opt); scaler.update(); sch.step()
+/root/modal_app.py:51: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  loss = F.smooth_l1_loss(lg.float(), y, beta=0.1) if isreg else crit(lg.float(), y); opt.zero_grad(set_to_none=True); scaler.scale(loss).backward(); scaler.step(opt); scaler.update(); sch.step()
+/root/modal_app.py:52: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  if ep % 10 == 0 or ep == E - 1: print(cfg['tag'], 'ep', ep, 'loss', round(float(loss), 4), 'ep_secs', round(time.time() - te, 1), flush=True)
+matched_busi_unet_bbox_l1.0_K2_s1 ep 0 loss 1.8313 ep_secs 3.6
+/root/modal_app.py:52: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  if ep % 10 == 0 or ep == E - 1: print(cfg['tag'], 'ep', ep, 'loss', round(float(loss), 4), 'ep_secs', round(time.time() - te, 1), flush=True)
+/root/modal_app.py:52: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  if ep % 10 == 0 or ep == E - 1: print(cfg['tag'], 'ep', ep, 'loss', round(float(loss), 4), 'ep_secs', round(time.time() - te, 1), flush=True)
+matched_busi_unet_directional2_l4.0_K16_s1 ep 0 loss 3.387 ep_secs 4.0
+matched_busi_unet_directional_l4.0_K16_s1 ep 0 loss 2.4308 ep_secs 4.0
+matched_busi_unet_directional_l4.0_K16_s0 ep 50 loss 0.3503 ep_secs 4.9
+matched_busi_unet_directional3_l4.0_K16_s0 ep 50 loss 0.6258 ep_secs 2.3
+matched_busi_unet_dice_neg_l0_K16_s0 ep 59 loss 0.4468 ep_secs 2.0
+matched_busi_unet_dice_bce_l0_K16_s1 ep 10 loss 0.6255 ep_secs 2.6
+matched_busi_unet_directional2_l4.0_K16_s0 ep 40 loss 0.759 ep_secs 5.7
+DONE matched_busi_unet_boundary_l0.5_K16_s0 265
+matched_busi_unet_dice_neg_l0_K16_s1 ep 0 loss 2.0414 ep_secs 2.1
+DONE matched_busi_unet_bbox_l1.0_K2_s0 146
+matched_busi_unet_bbox_l1.0_K2_s1 ep 10 loss 0.7162 ep_secs 2.8
+matched_busi_unet_directional3_l4.0_K16_s0 ep 59 loss 0.6956 ep_secs 2.3
+matched_busi_unet_directional2_l4.0_K16_s1 ep 10 loss 1.3222 ep_secs 3.1
+matched_busi_unet_directional_l4.0_K16_s1 ep 10 loss 0.9162 ep_secs 3.2
+/root/modal_app.py:51: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  loss = F.smooth_l1_loss(lg.float(), y, beta=0.1) if isreg else crit(lg.float(), y); opt.zero_grad(set_to_none=True); scaler.scale(loss).backward(); scaler.step(opt); scaler.update(); sch.step()
+matched_busi_unet_directional3_l4.0_K16_s1 ep 0 loss 3.6907 ep_secs 2.4
+matched_busi_unet_dice_neg_l0_K16_s1 ep 10 loss 0.8281 ep_secs 2.0
+matched_busi_unet_dice_bce_l0_K16_s1 ep 20 loss 0.3835 ep_secs 2.6
+matched_busi_unet_boundary_l0.5_K16_s1 ep 10 loss 0.5927 ep_secs 5.9
+matched_busi_unet_directional_l4.0_K16_s0 ep 59 loss 0.4833 ep_secs 4.7
+matched_busi_unet_dice_bce_l0_K16_s2 ep 0 loss 1.5804 ep_secs 2.0
+matched_busi_unet_bbox_l1.0_K2_s1 ep 20 loss 0.4461 ep_secs 2.8
+matched_busi_unet_dice_neg_l0_K16_s1 ep 20 loss 0.5673 ep_secs 2.0
+matched_busi_unet_directional3_l4.0_K16_s1 ep 10 loss 1.4984 ep_secs 2.2
+matched_busi_unet_directional2_l4.0_K16_s1 ep 20 loss 0.8791 ep_secs 3.1
+matched_busi_unet_dice_bce_l0_K16_s1 ep 30 loss 0.3962 ep_secs 2.7
+matched_busi_unet_directional_l4.0_K16_s1 ep 20 loss 1.0135 ep_secs 3.2
+matched_busi_unet_directional2_l4.0_K16_s0 ep 50 loss 0.5445 ep_secs 5.7
+matched_busi_unet_dice_bce_l0_K16_s2 ep 10 loss 0.5656 ep_secs 2.0
+matched_busi_unet_dice_neg_l0_K16_s1 ep 30 loss 0.5784 ep_secs 2.0
+matched_busi_unet_directional3_l4.0_K16_s1 ep 20 loss 1.1039 ep_secs 2.2
+DONE matched_busi_unet_directional_l4.0_K16_s0 315
+matched_busi_unet_bbox_l1.0_K2_s1 ep 30 loss 0.5258 ep_secs 2.8
+matched_busi_unet_boundary_l0.5_K16_s2 ep 0 loss 1.6161 ep_secs 7.1
+matched_busi_unet_dice_bce_l0_K16_s1 ep 40 loss 0.3589 ep_secs 2.6
+matched_busi_unet_dice_bce_l0_K16_s2 ep 20 loss 0.4892 ep_secs 2.0
+matched_busi_unet_dice_neg_l0_K16_s1 ep 40 loss 0.7177 ep_secs 2.0
+matched_busi_unet_directional2_l4.0_K16_s1 ep 30 loss 0.8152 ep_secs 3.8
+matched_busi_unet_directional_l4.0_K16_s1 ep 30 loss 0.6772 ep_secs 3.3
+matched_busi_unet_directional3_l4.0_K16_s1 ep 30 loss 0.943 ep_secs 2.2
+matched_busi_unet_boundary_l0.5_K16_s1 ep 20 loss 0.3855 ep_secs 5.9
+matched_busi_unet_bbox_l1.0_K2_s1 ep 40 loss 0.435 ep_secs 2.8
+matched_busi_unet_dice_bce_l0_K16_s2 ep 30 loss 0.3787 ep_secs 2.0
+matched_busi_unet_dice_neg_l0_K16_s1 ep 50 loss 0.4193 ep_secs 2.0
+matched_busi_unet_dice_bce_l0_K16_s1 ep 50 loss 0.2685 ep_secs 2.7
+matched_busi_unet_directional2_l4.0_K16_s0 ep 59 loss 0.6087 ep_secs 5.7
+matched_busi_unet_directional3_l4.0_K16_s1 ep 40 loss 0.9149 ep_secs 2.2
+matched_busi_unet_directional2_l4.0_K16_s1 ep 40 loss 0.6811 ep_secs 3.2
+matched_busi_unet_directional_l4.0_K16_s1 ep 40 loss 0.6554 ep_secs 3.2
+matched_busi_unet_dice_bce_l0_K16_s2 ep 40 loss 0.4836 ep_secs 2.0
+matched_busi_unet_dice_neg_l0_K16_s1 ep 59 loss 0.3112 ep_secs 2.0
+matched_busi_unet_bbox_l1.0_K2_s1 ep 50 loss 0.2853 ep_secs 2.8
+matched_busi_unet_dice_bce_l0_K16_s1 ep 59 loss 0.2148 ep_secs 2.7
+matched_busi_unet_directional3_l4.0_K16_s1 ep 50 loss 0.5307 ep_secs 2.2
+matched_busi_unet_dice_bce_l0_K16_s2 ep 50 loss 0.3287 ep_secs 2.0
+matched_busi_unet_boundary_l0.5_K16_s2 ep 10 loss 0.5313 ep_secs 7.0
+matched_busi_unet_bbox_l1.0_K2_s2 ep 0 loss 1.7965 ep_secs 2.2
+DONE matched_busi_unet_directional2_l4.0_K16_s0 377
+matched_busi_unet_directional2_l4.0_K16_s1 ep 50 loss 0.4511 ep_secs 3.1
+matched_busi_unet_directional_l4.0_K16_s1 ep 50 loss 0.4477 ep_secs 3.2
+matched_busi_unet_bbox_l1.0_K2_s1 ep 59 loss 0.2264 ep_secs 2.8
+matched_busi_unet_directional_l4.0_K16_s2 ep 0 loss 2.3046 ep_secs 5.5
+matched_busi_unet_boundary_l0.5_K16_s1 ep 30 loss 0.3767 ep_secs 5.9
+matched_busi_unet_directional3_l4.0_K16_s1 ep 59 loss 0.4858 ep_secs 2.2
+/root/modal_app.py:51: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  loss = F.smooth_l1_loss(lg.float(), y, beta=0.1) if isreg else crit(lg.float(), y); opt.zero_grad(set_to_none=True); scaler.scale(loss).backward(); scaler.step(opt); scaler.update(); sch.step()
+matched_busi_unet_directional2_l4.0_K16_s2 ep 0 loss 3.1601 ep_secs 3.2
+DONE matched_busi_unet_dice_neg_l0_K16_s0 141
+matched_busi_unet_dice_bce_l0_K16_s2 ep 59 loss 0.1356 ep_secs 2.0
+matched_busi_unet_bbox_l1.0_K2_s2 ep 10 loss 0.7083 ep_secs 2.1
+DONE matched_busi_unet_directional3_l4.0_K16_s0 156
+matched_busi_unet_dice_neg_l0_K16_s2 ep 0 loss 2.0078 ep_secs 2.0
+matched_busi_unet_directional2_l4.0_K16_s1 ep 59 loss 0.3868 ep_secs 3.2
+matched_busi_unet_directional_l4.0_K16_s1 ep 59 loss 0.3697 ep_secs 3.2
+matched_busi_unet_directional3_l4.0_K16_s2 ep 0 loss 3.7199 ep_secs 2.3
+matched_busi_unet_bbox_l1.0_K2_s2 ep 20 loss 0.6835 ep_secs 2.1
+matched_busi_unet_directional2_l4.0_K16_s2 ep 10 loss 1.5279 ep_secs 2.9
+matched_busi_dlv3p_dice_bce_l0_K16_s0 ep 0 loss 1.5019 ep_secs 6.0
+DONE matched_busi_unet_dice_bce_l0_K16_s1 182
+matched_busi_unet_dice_neg_l0_K16_s2 ep 10 loss 0.8375 ep_secs 2.0
+matched_busi_unet_directional3_l4.0_K16_s2 ep 10 loss 1.492 ep_secs 2.3
+matched_busi_unet_bbox_l1.0_K2_s2 ep 30 loss 0.3677 ep_secs 2.1
+matched_busi_unet_directional_l4.0_K16_s2 ep 10 loss 1.075 ep_secs 5.7
+matched_busi_unet_boundary_l0.5_K16_s1 ep 40 loss 0.3993 ep_secs 5.9
+matched_busi_dlv3p_dice_bce_l0_K16_s0 ep 10 loss 0.5365 ep_secs 2.1
+matched_busi_unet_boundary_l0.5_K16_s2 ep 20 loss 0.4998 ep_secs 7.0
+matched_busi_unet_directional2_l4.0_K16_s2 ep 20 loss 1.3776 ep_secs 2.9
+matched_busi_unet_dice_neg_l0_K16_s2 ep 20 loss 0.632 ep_secs 2.0
+matched_busi_dlv3p_bbox_l1.0_K2_s0 ep 0 loss 1.6638 ep_secs 6.1
+matched_busi_dlv3p_boundary_l0.5_K16_s0 ep 0 loss 1.536 ep_secs 9.2
+matched_busi_unet_bbox_l1.0_K2_s2 ep 40 loss 0.5268 ep_secs 2.1
+matched_busi_unet_directional3_l4.0_K16_s2 ep 20 loss 1.2844 ep_secs 2.3
+matched_busi_dlv3p_dice_bce_l0_K16_s0 ep 20 loss 0.4015 ep_secs 2.2
+matched_busi_unet_dice_neg_l0_K16_s2 ep 30 loss 0.4332 ep_secs 2.1
+matched_busi_dlv3p_bbox_l1.0_K2_s0 ep 10 loss 0.646 ep_secs 2.2
+matched_busi_unet_directional2_l4.0_K16_s2 ep 30 loss 0.6884 ep_secs 3.0
+matched_busi_unet_bbox_l1.0_K2_s2 ep 50 loss 0.2733 ep_secs 2.1
+matched_busi_unet_directional3_l4.0_K16_s2 ep 30 loss 0.6149 ep_secs 2.3
+matched_busi_dlv3p_dice_bce_l0_K16_s0 ep 30 loss 0.4065 ep_secs 2.1
+matched_busi_unet_dice_neg_l0_K16_s2 ep 40 loss 0.5722 ep_secs 2.0
+matched_busi_dlv3p_bbox_l1.0_K2_s0 ep 20 loss 0.4297 ep_secs 2.2
+matched_busi_unet_bbox_l1.0_K2_s2 ep 59 loss 0.1526 ep_secs 2.1
+matched_busi_unet_directional_l4.0_K16_s2 ep 20 loss 0.5988 ep_secs 5.8
+matched_busi_unet_boundary_l0.5_K16_s1 ep 50 loss 0.2711 ep_secs 5.9
+matched_busi_dlv3p_boundary_l0.5_K16_s0 ep 10 loss 0.5208 ep_secs 5.1
+matched_busi_unet_directional2_l4.0_K16_s2 ep matched_busi_unet_directional3_l4.0_K16_s2 ep 40 loss 0.8627 ep_secs 2.3
+40 loss 0.8682 ep_secs 3.0
+matched_busi_dlv3p_dice_bce_l0_K16_s0 ep 40 loss 0.2851 ep_secs 2.1
+matched_busi_unet_dice_neg_l0_K16_s2 ep 50 loss 0.3824 ep_secs 2.0
+matched_busi_unet_boundary_l0.5_K16_s2 ep 30 loss 0.3574 ep_secs 7.0
+matched_busi_dlv3p_bbox_l1.0_K2_s0 ep 30 loss 0.431 ep_secs 2.2
+/root/modal_app.py:51: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  loss = F.smooth_l1_loss(lg.float(), y, beta=0.1) if isreg else crit(lg.float(), y); opt.zero_grad(set_to_none=True); scaler.scale(loss).backward(); scaler.step(opt); scaler.update(); sch.step()
+matched_busi_dlv3p_directional_l4.0_K16_s0 ep 0 loss 1.8651 ep_secs 4.1
+matched_busi_dlv3p_dice_bce_l0_K16_s0 ep 50 loss 0.3527 ep_secs 2.1
+matched_busi_unet_dice_neg_l0_K16_s2 ep 59 loss 0.2503 ep_secs 2.0
+matched_busi_unet_directional3_l4.0_K16_s2 ep 50 loss 0.572 ep_secs 2.3
+matched_busi_unet_directional2_l4.0_K16_s2 ep 50 loss 0.5502 ep_secs 3.0
+matched_busi_dlv3p_bbox_l1.0_K2_s0 ep 40 loss 0.3035 ep_secs 2.3
+matched_busi_dlv3p_directional_l4.0_K16_s0 ep 10 loss 0.9947 ep_secs 1.9
+matched_busi_dlv3p_dice_bce_l0_K16_s0 ep 59 loss 0.2696 ep_secs 2.1
+matched_busi_unet_directional3_l4.0_K16_s2 ep 59 loss 0.4136 ep_secs 2.3
+matched_busi_dlv3p_directional2_l4.0_K16_s0 ep 0 loss 2.2487 ep_secs 4.2
+matched_busi_unet_directional_l4.0_K16_s2matched_busi_unet_boundary_l0.5_K16_s1 ep 59 loss 0.2126 ep_secs 5.9
+ ep 30 loss 0.4306 ep_secs 5.7
+matched_busi_dlv3p_boundary_l0.5_K16_s0 ep 20 loss 0.3829 ep_secs 5.3
+matched_busi_dlv3p_directional_l4.0_K16_s0 ep 20 loss 0.5268 ep_secs 1.9
+matched_busi_dlv3p_bbox_l1.0_K2_s0 ep 50 loss 0.3748 ep_secs 2.2
+matched_busi_unet_directional2_l4.0_K16_s2 ep 59 loss 0.4928 ep_secs 3.0
+matched_busi_dlv3p_directional2_l4.0_K16_s0 ep 10 loss 1.3747 ep_secs 1.9
+matched_busi_dlv3p_dice_neg_l0_K16_s0 ep 0 loss 1.8184 ep_secs 4.3
+matched_busi_dlv3p_directional_l4.0_K16_s0 ep 30 loss 0.5904 ep_secs 1.9
+/root/modal_app.py:51: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  loss = F.smooth_l1_loss(lg.float(), y, beta=0.1) if isreg else crit(lg.float(), y); opt.zero_grad(set_to_none=True); scaler.scale(loss).backward(); scaler.step(opt); scaler.update(); sch.step()
+matched_busi_dlv3p_bbox_l1.0_K2_s0 ep 59 loss 0.2911 ep_secs 2.2
+matched_busi_unet_boundary_l0.5_K16_s2 ep 40 loss 0.4853 ep_secs 7.2
+matched_busi_dlv3p_directional3_l4.0_K16_s0 ep 0 loss 2.4394 ep_secs 2.6
+DONE matched_busi_unet_boundary_l0.5_K16_s1 389
+matched_busi_dlv3p_directional2_l4.0_K16_s0 ep 20 loss 0.8257 ep_secs 1.9
+matched_busi_dlv3p_dice_neg_l0_K16_s0 ep 10 loss 0.6506 ep_secs 1.7
+matched_busi_dlv3p_dice_bce_l0_K16_s1 ep 0 loss 1.5318 ep_secs 5.0
+matched_busi_dlv3p_boundary_l0.5_K16_s1 ep 0 loss 1.5893 ep_secs 9.3
+matched_busi_dlv3p_directional_l4.0_K16_s0 ep 40 loss 0.4126 ep_secs 1.9
+DONE matched_busi_unet_bbox_l1.0_K2_s1 202
+matched_busi_dlv3p_boundary_l0.5_K16_s0 ep 30 loss matched_busi_dlv3p_directional3_l4.0_K16_s0 ep 10 loss0.4271 ep_secs 5.3
+ 1.4399 ep_secs 2.5
+matched_busi_dlv3p_dice_neg_l0_K16_s0 ep 20 loss 0.4206 ep_secs 1.7
+matched_busi_dlv3p_directional2_l4.0_K16_s0 ep 30 loss 0.8189 ep_secs 1.9
+DONE matched_busi_unet_directional_l4.0_K16_s1 231
+matched_busi_unet_directional_l4.0_K16_s2 ep 40 loss 0.7145 ep_secs 5.7
+matched_busi_dlv3p_dice_bce_l0_K16_s1 ep 10 loss 0.4903 ep_secs 2.0
+matched_busi_dlv3p_directional_l4.0_K16_s0 ep 50 loss 0.5032 ep_secs 1.9
+matched_busi_dlv3p_bbox_l1.0_K2_s1 ep 0 loss 1.6536 ep_secs 2.2
+DONE matched_busi_unet_directional2_l4.0_K16_s1 228
+matched_busi_dlv3p_dice_neg_l0_K16_s0 ep 30 loss 0.4893 ep_secs 1.7
+matched_busi_dlv3p_directional2_l4.0_K16_s0 ep 40 loss 0.5914 ep_secs 1.9
+DONE matched_busi_unet_dice_neg_l0_K16_s1 141
+matched_busi_dlv3p_dice_bce_l0_K16_s1 ep 20 loss 0.3381 ep_secs 2.0
+matched_busi_dlv3p_directional3_l4.0_K16_s0 ep 20 loss 0.9385 ep_secs 2.5
+matched_busi_dlv3p_directional_l4.0_K16_s0 ep 59 loss 0.3292 ep_secs 1.9
+matched_busi_dlv3p_bbox_l1.0_K2_s1 ep 10 loss 0.6989 ep_secs 2.2
+matched_busi_dlv3p_dice_neg_l0_K16_s0 ep 40 loss 0.4394 ep_secs 1.7
+DONE matched_busi_unet_directional3_l4.0_K16_s1 154
+matched_busi_dlv3p_directional2_l4.0_K16_s0 ep 50 loss 0.6934 ep_secs 1.9
+matched_busi_dlv3p_boundary_l0.5_K16_s1 ep 10 loss 0.4868 ep_secs 5.3
+matched_busi_dlv3p_dice_bce_l0_K16_s1 ep 30 loss 0.2238 ep_secs 2.0
+matched_busi_unet_boundary_l0.5_K16_s2 ep 50 loss 0.2929 ep_secs 7.1
+DONE matched_busi_unet_dice_bce_l0_K16_s2 143
+matched_busi_dlv3p_directional3_l4.0_K16_s0 ep 30 loss 0.7151 ep_secs 2.5
+matched_busi_dlv3p_dice_neg_l0_K16_s0 ep 50 loss 0.4946 ep_secs 1.7
+matched_busi_dlv3p_boundary_l0.5_K16_s0 ep 40 loss 0.3005 ep_secs 5.2
+matched_busi_dlv3p_directional_l4.0_K16_s1 ep 0 loss 1.9956 ep_secs 2.0
+matched_busi_dlv3p_directional2_l4.0_K16_s0 ep 59 loss 0.4793 matched_busi_dlv3p_bbox_l1.0_K2_s1 ep_secs 1.9
+ep 20 loss 0.4192 ep_secs 2.2
+matched_busi_unet_directional_l4.0_K16_s2 ep 50 loss 0.3539 ep_secs 5.7
+matched_busi_dlv3p_dice_bce_l0_K16_s1 ep 40 loss 0.2449 ep_secs 2.0
+matched_busi_dlv3p_dice_neg_l0_K16_s0 ep 59 loss 0.3292 ep_secs 1.7
+matched_busi_dlv3p_directional_l4.0_K16_s1 ep 10 loss 1.1689 ep_secs 1.9
+matched_busi_dlv3p_directional3_l4.0_K16_s0 ep 40 loss 0.6085 ep_secs 2.5
+matched_busi_dlv3p_bbox_l1.0_K2_s1 ep 30 loss 0.2492 ep_secs 2.2
+matched_busi_dlv3p_directional2_l4.0_K16_s1 ep 0 loss 2.2681 ep_secs 1.9
+matched_busi_dlv3p_dice_bce_l0_K16_s1 ep 50 loss 0.231 ep_secs 2.0
+matched_busi_dlv3p_dice_neg_l0_K16_s1 ep 0 loss 1.8818 ep_secs 1.7
+matched_busi_dlv3p_directional_l4.0_K16_s1 ep 20 loss 0.4979 ep_secs 1.9
+matched_busi_dlv3p_boundary_l0.5_K16_s1 ep 20 loss 0.4501 ep_secs 5.3
+matched_busi_dlv3p_bbox_l1.0_K2_s1 ep 40 loss 0.2574 ep_secsmatched_busi_dlv3p_directional2_l4.0_K16_s1 ep 10 loss 1.2383 ep_secs 1.9
+ 2.2
+matched_busi_dlv3p_directional3_l4.0_K16_s0 ep 50 loss 0.5795 ep_secs 2.5
+matched_busi_dlv3p_dice_bce_l0_K16_s1 ep 59 loss 0.0902 ep_secs 2.0
+matched_busi_dlv3p_boundary_l0.5_K16_s0 ep 50 loss 0.348 ep_secs 5.1
+matched_busi_dlv3p_dice_neg_l0_K16_s1 ep 10 loss 0.6962 ep_secs 1.7
+matched_busi_unet_boundary_l0.5_K16_s2 ep 59 loss 0.1298 ep_secs 7.0
+matched_busi_dlv3p_directional_l4.0_K16_s1 ep 30 loss 0.4601 ep_secs 1.9
+matched_busi_unet_directional_l4.0_K16_s2 ep 59 loss 0.2136 ep_secs 5.7
+matched_busi_dlv3p_directional2_l4.0_K16_s1 ep 20 loss 0.7418 ep_secs 1.9
+matched_busi_dlv3p_bbox_l1.0_K2_s1 ep 50 loss 0.2501 ep_secs 2.2
+matched_busi_dlv3p_directional3_l4.0_K16_s0 ep 59 loss 0.4895 ep_secs 2.5
+matched_busi_dlv3p_dice_neg_l0_K16_s1 ep 20 loss 0.4575 ep_secs 1.6
+matched_busi_dlv3p_directional3_l4.0_K16_s1 ep 0 loss 2.6102matched_busi_dlv3p_directional_l4.0_K16_s1 ep 40 loss 0.3467 ep_secs 1.9
+ ep_secs 2.6
+matched_busi_dlv3p_directional2_l4.0_K16_s1 ep 30 loss 0.6077 ep_secs 1.9
+matched_busi_dlv3p_dice_neg_l0_K16_s1 ep 30 loss 0.2778 ep_secs 1.6
+matched_busi_dlv3p_bbox_l1.0_K2_s1 ep 59 loss 0.0973 ep_secs 2.2
+DONE matched_busi_unet_boundary_l0.5_K16_s2 450
+matched_busi_dlv3p_dice_bce_l0_K16_s2 ep 0 loss 1.4096 ep_secs 6.3
+matched_busi_dlv3p_directional_l4.0_K16_s1 ep 50 loss 0.3744 ep_secs 1.9
+matched_busi_dlv3p_boundary_l0.5_K16_s1 ep 30 loss 0.2264 ep_secs 5.2
+matched_busi_dlv3p_boundary_l0.5_K16_s0 ep 59 loss 0.27 ep_secs 5.3
+matched_busi_dlv3p_directional3_l4.0_K16_s1 ep 10 loss 1.6785 ep_secs 2.4
+DONE matched_busi_unet_bbox_l1.0_K2_s2 145
+matched_busi_dlv3p_directional2_l4.0_K16_s1 ep 40 loss 0.4906 ep_secs 1.9
+matched_busi_dlv3p_bbox_l1.0_K2_s2 ep 0 loss 1.6009 ep_secs 2.2
+matched_busi_dlv3p_dice_neg_l0_K16_s1 ep 40 loss 0.3535 ep_secs 1.7
+matched_busi_dlv3p_boundary_l0.5_K16_s2 ep 0 loss 1.4695 ep_secs 10.2
+matched_busi_dlv3p_directional_l4.0_K16_s1 ep 59 loss 0.1931 ep_secs 1.9
+DONE matched_busi_unet_directional_l4.0_K16_s2 378
+matched_busi_dlv3p_dice_neg_l0_K16_s1 ep 50 loss 0.3063 ep_secs 1.7
+matched_busi_dlv3p_directional2_l4.0_K16_s1 ep 50 loss 0.504 ep_secs 1.9
+matched_busi_dlv3p_directional3_l4.0_K16_s1 ep 20 loss 0.7791 ep_secs 2.4
+matched_busi_dlv3p_directional_l4.0_K16_s2 ep 0 loss 1.9025 ep_secs 2.6
+matched_busi_dlv3p_dice_bce_l0_K16_s2 ep 10 loss 0.4565 ep_secs 3.3
+matched_busi_dlv3p_bbox_l1.0_K2_s2 ep 10 loss 0.4873 ep_secs 2.3
+DONE matched_busi_unet_directional2_l4.0_K16_s2 203
+matched_busi_dlv3p_directional2_l4.0_K16_s2 ep 0 loss 2.1366 ep_secs 2.6
+matched_busi_dlv3p_dice_neg_l0_K16_s1 ep 59 loss 0.1195 ep_secs 1.7
+matched_busi_dlv3p_dice_neg_l0_K16_s2 ep 0 loss 1.4495 ep_secs 1.7
+matched_busi_dlv3p_directional2_l4.0_K16_s1 ep 59 loss 0.3412 ep_secs 1.9
+DONE matched_busi_unet_dice_neg_l0_K16_s2 144
+matched_busi_dlv3p_bbox_l1.0_K2_s2matched_busi_dlv3p_boundary_l0.5_K16_s1 ep  ep 20 loss 0.3043 ep_secs 2.2
+40 loss 0.2291 ep_secs 5.2
+matched_busi_dlv3p_directional3_l4.0_K16_s1 ep 30 loss 0.5816 ep_secs 2.4
+matched_busi_dlv3p_directional_l4.0_K16_s2 ep 10 loss 0.9376 ep_secs 2.5
+matched_busi_dlv3p_dice_neg_l0_K16_s2 ep 10 loss 0.603 ep_secs 1.7
+DONE matched_busi_unet_directional3_l4.0_K16_s2 159
+matched_busi_dlv3p_dice_bce_l0_K16_s2 ep 20 loss 0.2891 ep_secs 3.3
+matched_busi_dlv3p_directional3_l4.0_K16_s2 ep 0 loss 2.1568 ep_secs 1.9
+matched_busi_dlv3p_directional2_l4.0_K16_s2 ep 10 loss 1.2349 ep_secs 2.6
+DONE matched_busi_dlv3p_dice_bce_l0_K16_s0 164
+matched_busi_dlv3p_bbox_l1.0_K2_s2 ep 30 loss 0.2861 ep_secs 2.3
+matched_busi_dlv3p_dice_neg_l0_K16_s2 ep 20 loss 0.3741 ep_secs 1.7
+matched_busi_dlv3p_directional3_l4.0_K16_s1 ep 40 loss 0.5284 ep_secs 2.4
+matched_busi_dlv3p_boundary_l0.5_K16_s2 ep 10 loss 0.5058 ep_secs 7.1matched_busi_dlv3p_directional_l4.0_K16_s2 ep 20 loss 0.5366 ep_secs 2.5
+
+matched_busi_dlv3p_directional3_l4.0_K16_s2 ep 10 loss 1.3207 ep_secs 1.9
+DONE matched_busi_dlv3p_boundary_l0.5_K16_s0 350
+matched_busi_dlv3p_directional2_l4.0_K16_s2 ep 20 loss 0.7721 ep_secs 2.6
+matched_busi_dlv3p_dice_neg_l0_K16_s2 ep 30 loss 0.3487 ep_secs 1.7
+DONE matched_busi_dlv3p_bbox_l1.0_K2_s0 171
+matched_busi_dlv3p_dice_bce_l0_K16_s2 ep 30 loss 0.2741 ep_secs 3.3
+matched_busi_dlv3p_bbox_l1.0_K2_s2 ep 40 loss 0.2452 ep_secs 2.2
+matched_busi_dlv3p_directional3_l4.0_K16_s1 ep matched_busi_dlv3p_directional3_l4.0_K16_s2 ep 20 loss 0.7372 ep_secs 1.9
+50 loss 0.5527 ep_secs 2.5
+matched_busi_dlv3p_boundary_l0.5_K16_s1 ep 50 loss 0.243 ep_secs 5.2
+DONE matched_busi_dlv3p_directional_l4.0_K16_s0 140
+matched_busi_dlv3p_directional_l4.0_K16_s2 ep 30 loss 0.4292 ep_secs 2.6
+matched_busi_dlv3p_dice_neg_l0_K16_s2 ep 40 loss 0.257 ep_secs 1.7
+matched_busi_dlv3p_directional2_l4.0_K16_s2 ep 30 loss 0.7054 ep_secs 2.6
+DONE matched_busi_dlv3p_directional2_l4.0_K16_s0 137
+matched_busi_dlv3p_bbox_l1.0_K2_s2 ep 50 loss 0.1901 ep_secs 2.2
+matched_busi_dlv3p_directional3_l4.0_K16_s2 ep 30 loss 0.6712 ep_secs 1.9
+matched_busi_dlv3p_directional3_l4.0_K16_s1 ep 59 loss 0.3167 ep_secs 2.4
+matched_busi_dlv3p_dice_neg_l0_K16_s2 ep 50 loss 0.3185 ep_secs 1.7
+DONE matched_busi_dlv3p_dice_neg_l0_K16_s0 125
+matched_busi_dlv3p_dice_bce_l0_K16_s2 ep 40 loss 0.2244 ep_secs 3.3
+matched_busi_dlv3p_directional_l4.0_K16_s2 ep 40 loss 0.3354 ep_secs 2.6
+matched_busi_dlv3p_bbox_l1.0_K2_s2 ep 59 loss 0.2303 ep_secs 2.2
+matched_busi_dlv3p_directional3_l4.0_K16_s2 ep 40 loss 0.4487 ep_secs 1.9
+DONE matched_busi_dlv3p_directional3_l4.0_K16_s0 180
+matched_busi_dlv3p_directional2_l4.0_K16_s2 ep 40 loss 0.4802 ep_secs 2.5
+matched_busi_dlv3p_dice_neg_l0_K16_s2 ep 59 loss 0.2534 ep_secs 1.7
+matched_busi_dlv3p_boundary_l0.5_K16_s2 ep 20 loss 0.2391 ep_secs 7.0
+matched_busi_dlv3p_boundary_l0.5_K16_s1 ep 59 loss 0.091 ep_secs 5.2
+DONE matched_busi_dlv3p_dice_bce_l0_K16_s1 146
+matched_busi_dlv3p_directional_l4.0_K16_s2 ep 50 loss 0.3056 ep_secs 2.6
+matched_busi_dlv3p_directional3_l4.0_K16_s2 ep 50 loss 0.5007 ep_secs 1.9
+matched_busi_dlv3p_dice_bce_l0_K16_s2 ep 50 loss 0.2293 ep_secs 3.3
+matched_busi_dlv3p_directional2_l4.0_K16_s2 ep 50 loss 0.5081 ep_secs 2.5
+matched_busi_dlv3p_directional3_l4.0_K16_s2 ep 59 loss 0.5055 ep_secs 1.9
+matched_busi_dlv3p_directional_l4.0_K16_s2 ep 59 loss 0.4193 ep_secs 2.6
+DONE matched_busi_dlv3p_boundary_l0.5_K16_s1 354
+matched_busi_dlv3p_directional2_l4.0_K16_s2 ep 59 loss 0.5666 ep_secs 2.6
+matched_busi_dlv3p_dice_bce_l0_K16_s2 ep 59 loss 0.2399 ep_secs 3.3
+DONE matched_busi_dlv3p_bbox_l1.0_K2_s1 167
+DONE matched_busi_dlv3p_directional_l4.0_K16_s1 138
+matched_busi_dlv3p_boundary_l0.5_K16_s2 ep 30 loss 0.2703 ep_secs 7.0
+DONE matched_busi_dlv3p_directional2_l4.0_K16_s1 135
+DONE matched_busi_dlv3p_dice_neg_l0_K16_s1 121
+DONE matched_busi_dlv3p_directional3_l4.0_K16_s1 170
+DONE matched_busi_dlv3p_dice_bce_l0_K16_s2 232
+matched_busi_dlv3p_boundary_l0.5_K16_s2 ep 40 loss 0.2121 ep_secs 7.0
+matched_busi_dlv3p_boundary_l0.5_K16_s2 ep 50 loss 0.2097 ep_secs 7.0
+matched_busi_dlv3p_boundary_l0.5_K16_s2 ep 59 loss 0.245 ep_secs 7.1
+DONE matched_busi_dlv3p_boundary_l0.5_K16_s2 460
+DONE matched_busi_dlv3p_bbox_l1.0_K2_s2 168
+DONE matched_busi_dlv3p_directional_l4.0_K16_s2 191
+DONE matched_busi_dlv3p_directional2_l4.0_K16_s2 190
+DONE matched_busi_dlv3p_dice_neg_l0_K16_s2 124
+DONE matched_busi_dlv3p_directional3_l4.0_K16_s2 137
+Stopping app - local entrypoint completed.
+✓ App completed. View run at 
+https://modal.com/apps/buiquangphuong941/main/ap-OziRPQJ1wCzvEQ8WDR31jB

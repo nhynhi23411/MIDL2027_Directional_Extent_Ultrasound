@@ -17,3 +17,9 @@ Repository: https://github.com/nhynhi23411/MIDL2027_Directional_Extent_Ultrasoun
 4. `python paper/build.py`
 
 Data are used under the terms set by their authors. No clinical claims are made.
+
+## Additional controls (post-review)
+- `modal run code/modal_app.py --stage reg` direct Feret regression baseline (ResNet-34, same splits and seeds); `python code/analyze_reg.py`.
+- `python code/resize_audit.py` round trip of reference masks through the 256x256 training grid, size-group errors, multi-component references.
+- `modal run code/modal_app.py --stage matched` (42 BUSI runs with threshold sweeps), then `python code/analyze_matched.py` for false-positive-matched operating points.
+- `python code/test_theory.py` numerical checks of Propositions 1-3, 6 and 7.

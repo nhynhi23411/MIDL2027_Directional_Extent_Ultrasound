@@ -1,7 +1,7 @@
 import subprocess, os
 os.chdir("E:/MIDL_2/paper")
 s = open("paper_src.tex", encoding="utf8").read()
-for n in ("main", "paired", "main_v2", "paired_v2", "v3", "busi_neg", "ablK"):
+for n in ("main", "paired", "main_v2", "paired_v2", "v3", "busi_neg", "ablK", "reg_main", "reg_size", "matched", "matched_strict", "resize", "multicomp"):
     s = s.replace(r"\relax\input{tables/%s.tex}" % n, open(f"tables/{n}.tex", encoding="utf8").read().strip())
 open("paper.tex", "w", encoding="utf8").write(s)
 env = dict(os.environ); env["PATH"] = "C:/Users/pc/AppData/Local/Programs/MiKTeX/miktex/bin/x64" + os.pathsep + env["PATH"]

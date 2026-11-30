@@ -1,0 +1,37 @@
+\paragraph{Direct regression is not a better route to the diameter.}
+\tableref{tab:reg} compares the regression baseline of \eqref{eq:reg} with diameters read from first-study masks. On MMOTU the baseline is worse than every mask-based reading (mean relative error 0.187 against 0.159--0.165; regression minus method $+0.022$ to $+0.028$, all intervals above zero, and $28.6\%$ of lesions with error $\ge20\%$ against $19.8$--$21.5\%$); the gap is concentrated in large lesions (pixel error $52.7$ against $30.4$--$32.8$), whereas on small lesions all methods are alike (about $30\%$). On BUSI the baseline (0.222) is indistinguishable from the mask-based readings (0.205--0.223; differences $-0.001$ to $+0.017$, intervals spanning zero). Direct supervision of the diameter therefore does not beat the segmentation route, and the directional loss does not beat it either; on BUSI large lesions the directional models have the lowest descriptive error ($15$--$16\%$ against $18$--$20\%$ for Dice+BCE, Appendix~\ref{app:resize}), but this post-hoc subgroup of 44 lesions is not tested.
+
+\begin{table}[htbp]
+\floatconts
+  {tab:reg}
+  {\caption{Direct Feret regression (ResNet-34, same splits and seeds) against diameters read from first-study masks, lesion-positive test images. Error columns as in \tableref{tab:main}; Px: mean absolute error in original pixels; last column: regression minus method in mean relative error (positive: regression worse), 95\% cluster-bootstrap interval.}}
+  {\scriptsize\setlength{\tabcolsep}{3pt}\begin{tabular}{llllllll}
+  \toprule
+  Data & Method & Rel.\ err. & Median & $\ge$20 & Px & Bias & Regression $-$ method\\
+  \midrule
+  \relax\input{tables/reg_main.tex}
+  \bottomrule
+  \end{tabular}}
+\end{table}
+
+\paragraph{The 256$\times$256 grid is not the bottleneck; multi-component references are.}
+Mapping the reference mask through the training grid and back changes the maximum Feret diameter by a median of $0.34\%$ (1.0 px) on MMOTU and $0.30\%$ (0.8 px) on BUSI, and by $0.43\%$ and $0.42\%$ on average over single-component masks, with no dependence on lesion size (single-component means $0.26$--$0.67\%$ across tertiles; \tableref{tab:resize}, Appendix~\ref{app:resize}). The few large round-trip errors (up to 45\% and 52\%; 5 and 4 images above 5\%) are all multi-component references, where the largest-component rule discards a genuine second part. Such references are 1.5\% of MMOTU and 6.8\% of BUSI test lesions, and the diameter of their own largest component differs from the reference diameter by 32\% and 21\% on average (up to 45\% and 52\%; \tableref{tab:multicomp}). This is an error floor that no segmentation method can remove under our protocol, which measures the reference over all foreground and predictions over the largest component. Excluding these references leaves the first-study contrasts unchanged (e.g.\ BUSI U-Net $-0.011$ [$-0.056$, $+0.032$] against $-0.008$ [$-0.050$, $+0.034$]; MMOTU contrasts identical to the third decimal).
+
+\paragraph{Matched false positives remove the advantage in missed lesions.}
+\tableref{tab:matched} compares objectives at the default threshold and at the operating point of \eqref{eq:match}. At 0.5 the directional losses give the fewest missed lesions (0.0--3.0 per run against 5.3--9.0 for the baselines) and the most false positives (82--100\% of lesion-free test images against 21--37\%). The thresholds do not remove this on the U-Net: no threshold reduces the development false-positive rate of the directional loss and of v2 below 82\% and 100\%, even at 0.95 (flagged $\dagger$). On DeepLabV3+ they can be matched (threshold 0.90; development FP 27\%, as for Dice+BCE), and then the directional loss misses $16.3$ lesions per run against $8.7$ for Dice+BCE, with a mean error of $0.296$ against $0.255$ ($+0.041$ [$-0.006$, $+0.083$]) and v2 misses $22.7$ with an error of $0.406$ ($+0.151$ [$+0.098$, $+0.200$]). The advantage in missed lesions observed at the default threshold is therefore an operating-point effect, not evidence of better extent estimation. Under the strict target ($\le10\%$ development FP) the penalised objectives are unaffected by the threshold and the other baselines also lose lesions (Appendix~\ref{app:resize}, \tableref{tab:matchedstrict}).
+
+\begin{table}[htbp]
+\floatconts
+  {tab:matched}
+  {\caption{BUSI, lesion-free training, test set, three seeds, retrained for this control. Default: threshold 0.5. Matched: threshold $\theta$ from \eqref{eq:match} with the reference target (development FP of Dice+BCE at 0.5; $^{\dagger}$: no threshold reaches the target). FP: lesion-free test images with any foreground (\%); Miss: missed lesions per run; Err.: mean relative error; Dev: development FP (\%); last column: difference to Dice+BCE at the same rule, 95\% cluster-bootstrap interval.}}
+  {\scriptsize\setlength{\tabcolsep}{2.5pt}\resizebox{\linewidth}{!}{\begin{tabular}{llccccccccl}
+  \toprule
+  & & \multicolumn{3}{c}{Default (0.5)} & \multicolumn{5}{c}{Matched} & \\
+  \cmidrule(lr){3-5}\cmidrule(lr){6-10}
+  Model & Loss & FP & Miss & Err. & $\theta$ & Dev & FP & Miss & Err. & $\Delta$ Err. [95\% CI]\\
+  \midrule
+  \relax\input{tables/matched.tex}
+  \bottomrule
+  \end{tabular}}}
+\end{table}
+
