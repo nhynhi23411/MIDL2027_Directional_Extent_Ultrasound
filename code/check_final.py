@@ -2,7 +2,7 @@ import re, os, zipfile, subprocess, shutil, fitz
 BS = chr(92)
 d = "E:/MIDL_2/tmp_verify"; shutil.rmtree(d, ignore_errors=True); os.makedirs(d)
 zipfile.ZipFile("E:/MIDL_2/MIDL2027_Overleaf_FINAL.zip").extractall(d)
-BIN = "C:/Users/pc/AppData/Local/Programs/MiKTeX/miktex/bin/x64/"; env = dict(os.environ); env["PATH"] = BIN + os.pathsep + env["PATH"]
+BIN = "C:/Users/pc/AppData/Local/Programs/MiKTeX/miktex/bin/x64/"; env = dict(os.environ); env["PATH"] = BIN + os.pathsep + "C:/Windows/System32" + os.pathsep + "C:/Windows"
 for c in ([BIN + "pdflatex.exe", "-interaction=nonstopmode", "main.tex"], [BIN + "bibtex.exe", "main"], [BIN + "pdflatex.exe", "-interaction=nonstopmode", "main.tex"], [BIN + "pdflatex.exe", "-interaction=nonstopmode", "main.tex"]): subprocess.run(c, cwd=d, capture_output=True, text=True, env=env)
 tex = open(d + "/main.tex", encoding="utf8").read(); lines = tex.split("\n")
 log = open(d + "/main.log", encoding="utf8", errors="ignore").read()

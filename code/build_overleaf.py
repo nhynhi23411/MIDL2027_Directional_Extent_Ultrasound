@@ -12,7 +12,7 @@ left = re.findall(r"@@\w+@@", s); assert not left, left
 open(OUT + "/main.tex", "w", encoding="utf8").write(s)
 shutil.copy("E:/MIDL_2/template/midl.cls", OUT + "/midl.cls"); shutil.copy(PAP + "/refs.bib", OUT + "/refs.bib")
 for f in ("pipeline", "forest", "qualitative", "overlap_vs_measurement", "paired_errors"): shutil.copy(f"{PAP}/figures/{f}.pdf", f"{OUT}/figures/{f}.pdf")
-BIN = "C:/Users/pc/AppData/Local/Programs/MiKTeX/miktex/bin/x64/"; env = dict(os.environ); env["PATH"] = BIN + os.pathsep + env["PATH"]
+BIN = "C:/Users/pc/AppData/Local/Programs/MiKTeX/miktex/bin/x64/"; env = dict(os.environ); env["PATH"] = BIN + os.pathsep + "C:/Windows/System32" + os.pathsep + "C:/Windows"
 for cmd in ([BIN + "pdflatex.exe", "-interaction=nonstopmode", "main.tex"], [BIN + "bibtex.exe", "main"], [BIN + "pdflatex.exe", "-interaction=nonstopmode", "main.tex"], [BIN + "pdflatex.exe", "-interaction=nonstopmode", "main.tex"]):
     subprocess.run(cmd, cwd=OUT, capture_output=True, text=True, env=env)
 log = open(OUT + "/main.log", encoding="utf8", errors="ignore").read()
