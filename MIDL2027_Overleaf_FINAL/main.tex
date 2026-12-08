@@ -9,12 +9,17 @@
 \jmlrworkshop{Full Paper -- MIDL 2027 submission}
 \editors{Under Review for MIDL 2027}
 
-\title[Directional extent supervision for lesion diameter]{Does Directional Extent Supervision Improve Lesion Diameter Agreement? A Controlled Study on Ovarian and Breast Ultrasound Masks}
+\title[Directional extent supervision for lesion diameter]{Does Directional Extent Supervision Improve Lesion Diameter Agreement in Ultrasound?}
 
-\midlauthor{\Name{Nhi-Yen Nguyen-Huynh\nametag{$^{1}$}} \Email{nhinhy23411@st.uel.edu.vn}\\
-\addr $^{1}$ Vietnam National University, Ho Chi Minh City -- University of Economics and Law \AND
-\Name{Nguyen Quoc Khanh Le\nametag{$^{2}$}} \Email{khanhlee@tmu.edu.tw}\\
-\addr $^{2}$ Taipei Medical University}
+\midlauthor{\Name{Nhi-Yen Nguyen-Huynh\nametag{$^{1,2}$}} \Email{nhinhy23411@st.uel.edu.vn}\\
+\addr $^{1}$ University of Economics and Law, Vietnam National University Ho Chi Minh City, Ho Chi Minh City, Vietnam\\
+\addr $^{2}$ AIBioMed Lab, Taipei Medical University, Taipei 110, Taiwan \AND
+\Name{Nhat Linh Nguyen\nametag{$^{2,3}$}} \Email{d142115017@tmu.edu.tw}\\
+\addr $^{3}$ International Ph.D. Program in Medicine, College of Medicine, Taipei Medical University, Taipei 110, Taiwan \AND
+\Name{Kim Ngan Ly\nametag{$^{2,3,4}$}} \Email{d142114019@tmu.edu.tw}\\
+\addr $^{4}$ Department of Obstetrics and Gynecology, Faculty of Medicine, Can Tho University of Medicine and Pharmacy, Can Tho 900000, Vietnam \AND
+\Name{Nguyen Quoc Khanh Le\midljointauthortext{Corresponding author}\nametag{$^{2,5}$}} \Email{khanhlee@tmu.edu.tw}\\
+\addr $^{5}$ In-Service Master Program in Artificial Intelligence in Medicine, College of Medicine, Taipei Medical University, Taipei 110, Taiwan}
 
 \begin{document}
 
@@ -85,35 +90,35 @@ Both variants were designed after test results of the previous stage were seen; 
 \subsection{Properties of the loss}\label{sec:theory}
 We state what the loss does and does not guarantee; proofs and numerical checks are in Appendix~\ref{app:proofs}. For a pixel set $S$ with $n=|S|$ and $N=HW$, let $W_k(S)=\max_{x\in S}t_k(x)-\min_{x\in S}t_k(x)$ be the exact projected width, $D(S)=\max_{x,y\in S}\|x-y\|$ the maximum Feret diameter and $D_K(S)=\max_kW_k(S)$.
 
-\begin{proposition}[Soft supports]\label{prop:support}
+\begin{proposition}[Soft supports:]\label{prop:support}
 For a binary mask $M$ with support $S$ and $\beta=3/\tau$: $\;W_k(S)\le w_k(M)\le W_k(S)+2\tau\big[\log n+\tfrac{N}{n}e^{-(3-2\sqrt2)/\tau}\big]$.
 \end{proposition}
 This is why $\beta=3/\tau$: $t_k$ ranges over at most $2\sqrt2<3$, so background weight $e^{-\beta}$ cannot compete with the lesion.
 
-\begin{proposition}[Extent, not position]\label{prop:translation}
+\begin{proposition}[Extent, not position:]\label{prop:translation}
 If $P'(x)=P(x-\delta)$ then $w_k(P')=w_k(P)$ for all $k$, so $\mathcal{L}_{\mathrm{ext}}$ is unchanged (shifts of $s_k^{\pm}$ cancel).
 \end{proposition}
 
-\begin{proposition}[Direction discretisation]\label{prop:K}
+\begin{proposition}[Direction discretisation:]\label{prop:K}
 With $c_K=\cos\frac{\pi}{2K}$, every pixel set satisfies $\;c_KD(S)\le D_K(S)\le D(S)$.
 \end{proposition}
 For $K=4,8,16,32$ the factor is $0.924,0.981,0.995,0.999$, so $K=16$ underestimates the Feret diameter by at most $0.48\%$.
 
-\begin{proposition}[Widths to diameter; dilution]\label{prop:dilution}
+\begin{proposition}[Widths to diameter; dilution:]\label{prop:dilution}
 Let $d_k=(w_k(P)-w_k(M))/\bar w_k$. (i) $|D(\hat S)-D(S)|\le\max_k|W_k(\hat S)-W_k(S)|+(c_K^{-1}-1)\max\{D(\hat S),D(S)\}$. (ii) If $\mathcal{L}_{\mathrm{ext}}\le\varepsilon$ then $\max_k|d_k|\le g(K\varepsilon)$, with $g(e)=\sqrt{2e}$ for $e\le\delta^2/2$ and $e/\delta+\delta/2$ otherwise. (iii) The factor $K$ is tight: an error $d$ in one direction gives $\mathcal{L}_{\mathrm{ext}}=\rho(d)/K$.
 \end{proposition}
 A $20\%$ width error in a single direction costs only $\rho(0.2)/16=0.00125$, so the mean over directions dilutes the signal the maximum Feret diameter reads; this is the first hypothesis behind v2.
 
-\begin{proposition}[Soft maximum]\label{prop:smax}
+\begin{proposition}[Soft maximum:]\label{prop:smax}
 $\max v\le\smax_{\tau_k}(v)\le\max v+\tau_k\log K$, so the second term of \eqref{eq:v2} is within $\tau_k\log K=0.14$ of the normalised error of $D_K$, and its gradient with respect to $w_k$ is the softmax weight $\pi_k\propto e^{w_k/(m\tau_k)}$ (longest directions first) instead of the uniform $1/K$ of \eqref{eq:ext}.
 \end{proposition}
 
-\begin{proposition}[Uniform output]\label{prop:uniform}
+\begin{proposition}[Uniform output:]\label{prop:uniform}
 If $P\equiv c$ then $w_k(P)=G_k-6(1-c)$, with $G_k$ the soft width of the whole grid ($\bar G=2.6$).
 \end{proposition}
 An empty output thus has width $\approx-3.4$, a large negative error that pushes towards foreground on lesion-positive images, whereas lesion-free images are skipped: pressure upward without pressure downward, which predicts the spurious foreground observed and motivates v3.
 
-\begin{proposition}[Overlap does not control diameter]\label{prop:dice}
+\begin{proposition}[Overlap does not control diameter:]\label{prop:dice}
 For a disk $M$ of radius $r$ and a prediction $M\cup N$ with a radial needle $N$ of area $\ell$: $\;\mathrm{Dice}=(1+e/\pi r)^{-1}\ge1-e/\pi r$ while the relative diameter error is $e=\ell/2r$.
 \end{proposition}
 With $r=40$ px and $\ell=20$ px, Dice is $0.998$ and the error $0.25$; the needle is connected, so the largest-component rule cannot remove it. This is the mechanism behind the loose coupling in Section~\ref{sec:results}.
@@ -141,7 +146,7 @@ MMOTU \citep{zhao2022mmotu} contributes 1469 ovarian ultrasound images with rele
 \end{table}
 
 \subsection{Models, objectives and staged protocol}
-We use a U-Net and a DeepLabV3+ \citep{ronneberger2015unet,chen2018deeplab} with a ResNet-34 encoder \citep{he2016resnet} initialised from ImageNet (segmentation\_models.pytorch, \citealp{iakubovskii2019smp}). Images are letterboxed to $256\times256$; models are trained for 60 epochs with AdamW \citep{loshchilov2019adamw} (learning rate $3\times10^{-4}$, one-cycle schedule, batch 16, mixed precision), flip, small affine and contrast augmentation, final-epoch weights and no checkpoint selection. The four objectives of the first study are Dice+BCE, plus a boundary loss \citep{kervadec2019boundary}, plus a soft bounding-box extent penalty (the $K=2$ axis-aligned case of the same soft supports), and plus the directional loss. Each added term has a three-value weight grid tuned on development data with one seed on the U-Net (equal budgets; the weight is reused for DeepLabV3+), and the strongest comparator was frozen from development results before testing. \tableref{tab:stages} lists the stages and whether each was specified before or after test results were seen.
+We use a U-Net and a DeepLabV3+ \citep{ronneberger2015unet,chen2018deeplab} with a ResNet-34 encoder \citep{he2016resnet} initialised from ImageNet (SMP library, \citealp{iakubovskii2019smp}). Images are letterboxed to $256\times256$; models are trained for 60 epochs with AdamW \citep{loshchilov2019adamw} (learning rate $3\times10^{-4}$, one-cycle schedule, batch 16, mixed precision), flip, small affine and contrast augmentation, final-epoch weights and no checkpoint selection. The four objectives of the first study are Dice+BCE, plus a boundary loss \citep{kervadec2019boundary}, plus a soft bounding-box extent penalty (the $K=2$ axis-aligned case of the same soft supports), and plus the directional loss. Each added term has a three-value weight grid tuned on development data with one seed on the U-Net (equal budgets; the weight is reused for DeepLabV3+), and the strongest comparator was frozen from development results before testing. \tableref{tab:stages} lists the stages and whether each was specified before or after test results were seen.
 
 \begin{table}[ht]
 \floatconts
@@ -245,10 +250,10 @@ with $\alpha=\mathrm{FP}_{\mathrm{dev}}(\text{Dice+BCE},0.5)$ (reference target)
 \end{table}
 
 \paragraph{No supported benefit of the directional loss (v1).}
-Against the comparator frozen on development data, paired differences in mean relative error (directional minus comparator; negative favours the directional loss) were $+0.003$ [$-0.008$, $+0.013$] (MMOTU, U-Net, boundary), $+0.006$ [$-0.004$, $+0.016$] (MMOTU, DeepLabV3+, Dice+BCE), $-0.008$ [$-0.049$, $+0.033$] (BUSI, U-Net, boundary) and $+0.001$ [$-0.021$, $+0.022$] (BUSI, DeepLabV3+, Dice+BCE) (Appendix~\ref{app:extra}, \tableref{tab:paired}). All intervals include zero and the directional loss improved 47--51\% of lesions, no more than chance; Dice differences were within $\pm0.6$ points. Seed standard deviations (0.003--0.025, Appendix~\ref{app:extra}) are as large as most gaps, which is why a single-seed development pilot (MMOTU U-Net 0.133 against 0.164 for Dice+BCE) did not replicate on test (0.160 against 0.162).
+Against the comparator frozen on development data, paired differences in mean relative error (directional minus comparator; negative favours the directional loss) were $+0.003$ [$-0.008$, $+0.013$] for MMOTU with U-Net (comparator: boundary), $+0.006$ [$-0.004$, $+0.016$] for MMOTU with DeepLabV3+ (Dice+BCE), $-0.008$ [$-0.049$, $+0.033$] for BUSI with U-Net (boundary) and $+0.001$ [$-0.021$, $+0.022$] for BUSI with DeepLabV3+ (Dice+BCE) (Appendix~\ref{app:extra}, \tableref{tab:paired}). All intervals include zero and the directional loss improved 47--51\% of lesions, no more than chance; Dice differences were within $\pm0.6$ points. Seed standard deviations (0.003--0.025, Appendix~\ref{app:extra}) are as large as most gaps, which is why a single-seed development pilot (MMOTU U-Net 0.133 against 0.164 for Dice+BCE) did not replicate on test (0.160 against 0.162).
 
 \paragraph{Failure modes: lesion-free images and the component rule.}
-On the 30 lesion-free BUSI test images, directional models predicted foreground on 100\% (against 76\% for Dice+BCE with U-Net and 98\% with DeepLabV3+), with area fractions of 5.6--5.8\% against 2.7--3.8\%, as Proposition~\ref{prop:uniform} predicts. Keeping all foreground instead of the largest component raised the BUSI error of the directional loss from 0.21 to 0.49 and of the bounding-box penalty from 0.22 to 0.59, against 0.22 to 0.31 for Dice+BCE: extent terms benefit more from component filtering, so a claimed gain would be partly a component-rule effect. On MMOTU the rule matters little (0.16 against 0.18).
+On the 30 lesion-free BUSI test images, directional models predicted foreground on 100\% (against 76\% for Dice+BCE with U-Net and 98\% with DeepLabV3+), with area fractions of 5.6--5.8\% against 2.7--3.8\%, as Proposition~\ref{prop:uniform} predicts. Keeping all foreground instead of the largest component raised the BUSI error (mean of the two models) of the directional loss from 0.21 to 0.49 and of the bounding-box penalty from 0.22 to 0.59, against 0.22 to 0.31 for Dice+BCE: extent terms benefit more from component filtering, so a claimed gain would be partly a component-rule effect. On MMOTU the rule matters little (0.16 against 0.18).
 
 \paragraph{Post-hoc revisions (v2, v3).}
 \figureref{fig:forest} and Appendix~\ref{app:extra}, \tableref{tab:v3} summarise the second and third studies (full v2 tables in Appendix~\ref{app:v2}). On MMOTU the Feret-aligned loss was \emph{worse} than the frozen comparator, $+0.018$ [$+0.006$, $+0.031$] (U-Net) and $+0.020$ [$+0.008$, $+0.033$] (DeepLabV3+), with Dice lower by 1.7 and 1.9 points; on BUSI it was indistinguishable ($+0.020$ [$-0.020$, $+0.061$], $+0.002$ [$-0.040$, $+0.047$]). Lesion-free training cut foreground on lesion-free images for the baselines (13\% and 27\% against 76\% and 98\%) but not for the directional losses (83--100\%), which, however, missed 0--2 lesions per run against 7--10 for Dice+BCE and the boundary loss. v3 repaired the foreground (20\% and 24\%) but lost that advantage (10 and 7 missed lesions) and was worse than the frozen comparators, $+0.066$ [$+0.032$, $+0.103$] (U-Net, bounding box) and $+0.019$ [$-0.003$, $+0.042$] (DeepLabV3+, Dice+BCE). Against the penalty-only control it was not distinguishable ($-0.011$ [$-0.046$, $+0.025$], $-0.005$ [$-0.037$, $+0.025$]), and the penalty alone made Dice+BCE worse on the U-Net ($+0.078$ [$+0.034$, $+0.123$]): any benefit of v3 over Dice+BCE is not due to the extent term.
@@ -332,19 +337,19 @@ Under a protocol designed so that the hypothesis could fail, directional extent 
 \paragraph{Limitations.} (1) Reference diameters come from released masks, not clinician calipers. (2) All testing is internal; the MMOTU test set had prior exposure, and neither source has patient identifiers, so leakage control rests on near-duplicate clustering. (3) BUSI multi-mask images are merged by union, and the reference diameter is measured over all foreground whereas predictions use the largest component, an error floor for the 1.5\% (MMOTU) and 6.8\% (BUSI) multi-component references, whose exclusion changes no conclusion. (4) Tuning used a small grid, one seed and the U-Net only; results are in pixels since spacing is unavailable. (5) No external breast or cross-anatomy test was run, and only two model families and one encoder were used. (6) v2, v3, the regression baseline and the matched-threshold control were decided after test results were seen and are exploratory. (7) The matched-FP control rests on 11 lesion-free development images and covers BUSI only; the regression baseline uses one backbone without mask supervision. (8) The qualitative figure is a re-run of one configuration with cases selected by error difference.
 
 \section{Conclusion}
-A differentiable directional extent loss is simple, numerically stable and has provable properties, but on two public ultrasound datasets and two model families it did not reduce diameter error relative to strong baselines, and it inflated foreground on lesion-free images. A Feret-aligned revision was significantly worse on MMOTU, and a negative-aware revision repaired the false positives but not the error. A direct diameter regressor was no better than reading the diameter from a mask, the training grid costs little, and at matched false-positive rates the extent losses no longer miss fewer lesions. Overlap does not determine measurement, small and multi-component lesions drive the error tail, and component rules must be fixed in advance. Per-case results and protocols are provided for reproduction.
+Across two public ultrasound datasets and two segmentation architectures, we found no clear evidence that directional extent supervision improved agreement with reference-mask Feret diameters. The loss increased spurious foreground on lesion-free images. In exploratory analyses, a Feret-aligned variant increased diameter error on MMOTU, while a penalty for foreground on lesion-free images reduced false positives without improving diameter agreement. Direct regression yielded larger relative errors than mask-derived measurements on MMOTU, with no clear difference on BUSI. The mask round trip through the training grid introduced little median diameter error, and the extent variants' advantage in missed lesions disappeared for DeepLabV3+ when thresholds were selected against a common development-set false-positive target. High Dice scores could still coincide with large diameter errors. These findings support reporting diameter error alongside overlap and specifying how connected components are handled before evaluation. We provide per-case results and evaluation protocols to support reproducibility.
 
 \clearpage
 \section*{Ethics Statement}
 This study uses released research datasets and offers no clinical recommendation. No new data were collected and no patient identifiers were accessed. Images keep the licences and terms of their original sources and are not redistributed here.
 
 \section*{Data and Code Availability}
-Code, grouped split manifests, annotation issue log, frozen hyperparameters, measurement protocol and per-case results: \url{https://github.com/nhynhi23411/MIDL2027_Directional_Extent_Ultrasound}. The raw MMOTU and BUSI images are not redistributed; image identifiers and content hashes allow the splits to be rebuilt from the public releases.
+Repository (code, split manifests, issue log, hyperparameters, protocol, per-case results):\\\href{https://github.com/nhynhi23411/MIDL2027_Directional_Extent_Ultrasound}{github.com/nhynhi23411/MIDL2027\_Directional\_Extent\_Ultrasound}. The raw MMOTU and BUSI images are not redistributed; image identifiers and content hashes allow the splits to be rebuilt from the public releases.
 
 \section*{Use of AI tools}
 An AI assistant (Claude, Anthropic) was used to write and run analysis scripts, draft figures and edit the text under the authors' direction. The authors designed the study, checked all results and take full responsibility for the paper.
 
-\midlacknowledgments{We thank the creators of MMOTU and BUSI for releasing their data. This research was funded by the University of Economics and Law, Ho Chi Minh City, Vietnam, and Vietnam National University, Ho Chi Minh City, Vietnam.}
+\midlacknowledgments{This research was funded by the University of Economics and Law, Ho Chi Minh City, Vietnam, and Vietnam National University, Ho Chi Minh City, Vietnam. This work was also supported by the National Science and Technology Council, Taiwan (grant number NSTC115-2221-E-038-012-MY3).}
 
 \bibliography{refs}
 

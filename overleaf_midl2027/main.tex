@@ -39,7 +39,7 @@ In ultrasound, a lesion is usually reported by its largest diameter rather than 
 
 We ask a narrow question: \emph{does directional extent supervision reduce large errors in lesion diameter derived from released reference masks, beyond overlap, boundary and simple geometric controls, across datasets and model families?} We introduce a differentiable directional extent loss and test it in a design built so that the hypothesis can be rejected: a strong comparator set, matched tuning budgets, matched seeds, grouped evaluation, a measurement and component rule fixed before confirmation, and a decision rule stated in advance (if the loss does not help, narrow the claim).
 
-\paragraph{Why a negative result here is informative.} That an extent-aware term should help a task that reads extents is the natural expectation, and it is what motivated the study. Three things make the null informative rather than merely disappointing. First, it is grounded: seven properties of the loss are proved and checked numerically (Section~\ref{sec:theory}) and explain \emph{why} a mean over directions cannot see a single-direction error and why lesion-free images are left unconstrained. Second, it survives two repairs designed with hindsight and four controls (direct regression, a training-grid audit, matched operating points, subgroup analyses). Third, it changes practice: advantages seen at a default threshold (fewer missed lesions) disappear at matched false-positive rates, and multi-component references impose an error floor on any method.
+\paragraph{Why a negative result here is informative.} That an extent-aware term should help a task that reads extents is the natural expectation. The null is informative because it is grounded (seven proved and numerically checked properties, Section~\ref{sec:theory}, explain why a mean over directions cannot see a single-direction error and why lesion-free images are left unconstrained), because it survives two post-hoc repairs and four controls, and because it changes practice: an advantage seen at a default threshold (fewer missed lesions) disappears at matched false-positive rates, and multi-component references impose an error floor on any method.
 
 \paragraph{Contributions.} (i) A differentiable directional extent loss with seven properties proved and checked numerically. (ii) A controlled comparison on MMOTU \citep{zhao2022mmotu} and BUSI \citep{aldhabyani2020busi} with two model families, a data audit and grouped splits. (iii) A bounded negative result with two post-hoc repairs and four controls. Only agreement with annotation-derived geometry is evaluated; clinical calipers, 3D size and management effects are out of scope.
 
@@ -186,7 +186,7 @@ with $\alpha=\mathrm{FP}_{\mathrm{dev}}(\text{Dice+BCE},0.5)$ (reference target)
 \section{Results}\label{sec:results}
 
 \paragraph{Overlap and measurement are loosely coupled.}
-\tableref{tab:main} shows Dice of 82--83\% on MMOTU and 74--77\% on BUSI, yet 19--22\% (MMOTU) and 24--29\% (BUSI) of lesions have a diameter error of at least 20\%, and the median error (6--10\%, Appendix~\ref{app:extra}) is far below the mean (0.16--0.23): the error distribution is heavy-tailed. \figureref{fig:overlap} shows that high Dice does not exclude large diameter errors, as Proposition~\ref{prop:dice} predicts. Errors are largest for small lesions (mean 0.29--0.33 in the lowest size tertile on MMOTU against about 0.08 in the highest), and on BUSI malignant lesions are measured less accurately than benign ones for most objectives (\tableref{tab:subgroup}).
+\tableref{tab:main} shows Dice of 82--83\% on MMOTU and 74--77\% on BUSI, yet 19--22\% (MMOTU) and 24--29\% (BUSI) of lesions have a diameter error of at least 20\%, and the median error (6--10\%, Appendix~\ref{app:extra}) is far below the mean (0.16--0.23): the error distribution is heavy-tailed. \figureref{fig:overlap} shows that high Dice does not exclude large diameter errors, as Proposition~\ref{prop:dice} predicts. Errors are largest for small lesions (mean 0.29--0.33 in the lowest size tertile on MMOTU against about 0.08 in the highest), and on BUSI malignant lesions are measured less accurately than benign ones for most objectives (Appendix~\ref{app:extra}, \tableref{tab:subgroup}).
 
 \begin{table}[ht]
 \floatconts
@@ -225,29 +225,6 @@ with $\alpha=\mathrm{FP}_{\mathrm{dev}}(\text{Dice+BCE},0.5)$ (reference target)
   {\caption{Overlap versus measurement error on test lesions (U-Net, seed-averaged, error clipped at 1). The dotted line marks 20\% error.}}
   {\includegraphics[width=0.62\linewidth]{figures/overlap_vs_measurement.pdf}}
 \end{figure}
-
-\begin{table}[ht]
-\floatconts
-  {tab:subgroup}
-  {\caption{BUSI subgroup analysis by lesion class (first study, test; benign $n=87$, malignant $n=46$). Err.: mean relative error; $\ge$20: percentage with error $\ge0.2$.}}
-  {\begin{tabular}{llllll}
-  \toprule
-  & & \multicolumn{2}{c}{Benign} & \multicolumn{2}{c}{Malignant}\\
-  \cmidrule(lr){3-4}\cmidrule(lr){5-6}
-  Model & Loss & Err. & $\ge$20 & Err. & $\ge$20\\
-  \midrule
-  \multirow{4}{*}{U-Net} & Dice+BCE & 0.196 & 32 & 0.252 & 33 \\
- & + Boundary & 0.190 & 26 & 0.256 & 22 \\
- & + BBox & 0.181 & 29 & 0.277 & 20 \\
- & + Directional & 0.198 & 23 & 0.218 & 24 \\
-\midrule
-\multirow{4}{*}{DeepLabV3+} & Dice+BCE & 0.192 & 30 & 0.280 & 28 \\
- & + Boundary & 0.177 & 30 & 0.251 & 22 \\
- & + BBox & 0.207 & 32 & 0.262 & 30 \\
- & + Directional & 0.201 & 30 & 0.264 & 28 \\
-  \bottomrule
-  \end{tabular}}
-\end{table}
 
 \paragraph{No supported benefit of the directional loss (v1).}
 Against the comparator frozen on development data, paired differences in mean relative error (directional minus comparator; negative favours the directional loss) were $+0.003$ [$-0.008$, $+0.013$] for MMOTU with U-Net (comparator: boundary), $+0.006$ [$-0.004$, $+0.016$] for MMOTU with DeepLabV3+ (Dice+BCE), $-0.008$ [$-0.049$, $+0.033$] for BUSI with U-Net (boundary) and $+0.001$ [$-0.021$, $+0.022$] for BUSI with DeepLabV3+ (Dice+BCE) (Appendix~\ref{app:extra}, \tableref{tab:paired}). All intervals include zero and the directional loss improved 47--51\% of lesions, no more than chance; Dice differences were within $\pm0.6$ points. Seed standard deviations (0.003--0.025, Appendix~\ref{app:extra}) are as large as most gaps, which is why a single-seed development pilot (MMOTU U-Net 0.133 against 0.164 for Dice+BCE) did not replicate on test (0.160 against 0.162).
@@ -334,21 +311,21 @@ Under a protocol designed so that the hypothesis could fail, directional extent 
 
 \paragraph{What this changes for practice.} Report diameter error next to overlap (Dice of 74--83\% was compatible with at least 20\% error in up to 29\% of lesions); compare methods at matched false-positive rates, because a default threshold can hide an operating-point difference; and state how multi-component references are measured, because they set an error floor of about 20--30\% for a few percent of lesions.
 
-\paragraph{Limitations.} (1) Reference diameters come from released masks, not clinician calipers. (2) All testing is internal; the MMOTU test set had prior exposure, and neither source has patient identifiers, so leakage control rests on near-duplicate clustering. (3) BUSI multi-mask images are merged by union, and the reference diameter is measured over all foreground whereas predictions use the largest component, an error floor for the 1.5\% (MMOTU) and 6.8\% (BUSI) multi-component references, whose exclusion changes no conclusion. (4) Tuning used a small grid, one seed and the U-Net only; results are in pixels since spacing is unavailable. (5) No external breast or cross-anatomy test was run, and only two model families and one encoder were used. (6) v2, v3, the regression baseline and the matched-threshold control were decided after test results were seen and are exploratory. (7) The matched-FP control rests on 11 lesion-free development images and covers BUSI only; the regression baseline uses one backbone without mask supervision. (8) The qualitative figure is a re-run of one configuration with cases selected by error difference.
+\paragraph{Limitations.} (1) Reference diameters come from released masks, not clinician calipers. (2) All testing is internal; the MMOTU test set had prior exposure, and neither source has patient identifiers, so leakage control rests on near-duplicate clustering. (3) The reference is measured over all foreground whereas predictions use the largest component, an error floor for the 1.5\% (MMOTU) and 6.8\% (BUSI) multi-component references (excluding them changes no conclusion); BUSI multi-mask images are merged by union. (4) Tuning used a small grid, one seed and the U-Net only, and results are in pixels. (5) No external or cross-anatomy test was run, and only two model families and one encoder were used. (6) v2, v3, the regression baseline and the matched-threshold control were decided after test results were seen. (7) The matched-FP control rests on 11 lesion-free development images and covers BUSI only. (8) The qualitative figure selects cases by error difference.
 
 \section{Conclusion}
 Across two public ultrasound datasets and two segmentation architectures, we found no clear evidence that directional extent supervision improved agreement with reference-mask Feret diameters. The loss increased spurious foreground on lesion-free images. In exploratory analyses, a Feret-aligned variant increased diameter error on MMOTU, while a penalty for foreground on lesion-free images reduced false positives without improving diameter agreement. Direct regression yielded larger relative errors than mask-derived measurements on MMOTU, with no clear difference on BUSI. The mask round trip through the training grid introduced little median diameter error, and the extent variants' advantage in missed lesions disappeared for DeepLabV3+ when thresholds were selected against a common development-set false-positive target. High Dice scores could still coincide with large diameter errors. These findings support reporting diameter error alongside overlap and specifying how connected components are handled before evaluation. We provide per-case results and evaluation protocols to support reproducibility.
 
-\clearpage
 \section*{Ethics Statement}
-This study uses released research datasets and offers no clinical recommendation. No new data were collected and no patient identifiers were accessed. Images keep the licences and terms of their original sources and are not redistributed here.
+This study uses released research datasets and offers no clinical recommendation; no new data were collected, no patient identifiers were accessed, and images keep their original licences.
 
 \section*{Data and Code Availability}
-Repository (code, split manifests, issue log, hyperparameters, protocol, per-case results):\\\href{https://github.com/nhynhi23411/MIDL2027_Directional_Extent_Ultrasound}{github.com/nhynhi23411/MIDL2027\_Directional\_Extent\_Ultrasound}. The raw MMOTU and BUSI images are not redistributed; image identifiers and content hashes allow the splits to be rebuilt from the public releases.
+Repository (code, split manifests, issue log, hyperparameters, protocol, per-case results): \href{https://github.com/nhynhi23411/MIDL2027_Directional_Extent_Ultrasound}{github.com/nhynhi23411/MIDL2027\_Directional\_Extent\_Ultrasound}. Raw images are not redistributed; identifiers and hashes allow the splits to be rebuilt.
 
 \section*{Use of AI tools}
-An AI assistant (Claude, Anthropic) was used to write and run analysis scripts, draft figures and edit the text under the authors' direction. The authors designed the study, checked all results and take full responsibility for the paper.
+An AI assistant (Claude, Anthropic) was used to write and run analysis scripts, draft figures and edit the text under the authors' direction; the authors checked all results and take full responsibility for the paper.
 
+\clearpage
 \midlacknowledgments{This research was funded by the University of Economics and Law, Ho Chi Minh City, Vietnam, and Vietnam National University, Ho Chi Minh City, Vietnam. This work was also supported by the National Science and Technology Council, Taiwan (grant number NSTC115-2221-E-038-012-MY3).}
 
 \bibliography{refs}
@@ -502,6 +479,29 @@ BUSI & DeepLabV3+ & + Feret (v2) & Dice+BCE & +0.002 [-0.040, +0.047] \\
 \end{table}
 
 \section{Additional tables and figures}\label{app:extra}
+\begin{table}[ht]
+\floatconts
+  {tab:subgroup}
+  {\caption{BUSI subgroup analysis by lesion class (first study, test; benign $n=87$, malignant $n=46$). Err.: mean relative error; $\ge$20: percentage with error $\ge0.2$.}}
+  {\begin{tabular}{llllll}
+  \toprule
+  & & \multicolumn{2}{c}{Benign} & \multicolumn{2}{c}{Malignant}\\
+  \cmidrule(lr){3-4}\cmidrule(lr){5-6}
+  Model & Loss & Err. & $\ge$20 & Err. & $\ge$20\\
+  \midrule
+  \multirow{4}{*}{U-Net} & Dice+BCE & 0.196 & 32 & 0.252 & 33 \\
+ & + Boundary & 0.190 & 26 & 0.256 & 22 \\
+ & + BBox & 0.181 & 29 & 0.277 & 20 \\
+ & + Directional & 0.198 & 23 & 0.218 & 24 \\
+\midrule
+\multirow{4}{*}{DeepLabV3+} & Dice+BCE & 0.192 & 30 & 0.280 & 28 \\
+ & + Boundary & 0.177 & 30 & 0.251 & 22 \\
+ & + BBox & 0.207 & 32 & 0.262 & 30 \\
+ & + Directional & 0.201 & 30 & 0.264 & 28 \\
+  \bottomrule
+  \end{tabular}}
+\end{table}
+
 \begin{table}[ht]
 \floatconts
   {tab:paired}
