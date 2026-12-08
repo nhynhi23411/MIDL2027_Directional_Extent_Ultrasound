@@ -7,7 +7,7 @@ M = {"regress": ("reg", "Direct regression"), ("unet", "dice_bce"): ("unet", "U-
      ("dlv3p", "dice_bce"): ("dlv3p", "DeepLabV3+ Dice+BCE"), ("dlv3p", "directional"): ("dlv3p", "DeepLabV3+ + directional")}
 def prep(df, name):
     df = df[(df.split == "test") & (df.pos == 1)].copy(); df["px"] = (df.feret_lc - df.ref_feret).abs()
-    a = df.groupby(["dataset", "case_id"]).agg(e=("rel_err", "mean"), px=("px", "mean"), g=("group", "first"), s=("signed", "mean")).reset_index(); a["method"] = name; return a
+    a = df.groupby(["dataset", "case_id"]).agg(e=("rel_err", "mean"), px=("px", "mean"), g=("group", "first"), s=("signed", "mean"), g20=("rel_err", lambda v: (v >= .2).mean())).reset_index(); a["method"] = name; return a
 parts = [prep(reg, "Direct regression")]
 for mdl, loss, nm in (("unet", "dice_bce", "U-Net Dice+BCE"), ("unet", "directional", "U-Net + directional"), ("dlv3p", "dice_bce", "DeepLabV3+ Dice+BCE"), ("dlv3p", "directional", "DeepLabV3+ + directional")):
     parts.append(prep(fin[(fin.model == mdl) & (fin.loss == loss)], nm))
@@ -20,7 +20,7 @@ def boot(dl, g, B=5000):
 L = []; out = []
 for ds, DS in (("mmotu", "MMOTU"), ("busi", "BUSI")):
     for k, m in enumerate(methods):
-        x = A[(A.dataset == ds) & (A.method == m)]; row = dict(ds=DS, method=m, n=len(x), err=x.e.mean(), med=x.e.median(), ge20=100 * (x.e >= .2).mean(), px=x.px.mean(), bias=100 * x.s.mean())
+        x = A[(A.dataset == ds) & (A.method == m)]; row = dict(ds=DS, method=m, n=len(x), err=x.e.mean(), med=x.e.median(), ge20=100 * x.g20.mean(), px=x.px.mean(), bias=100 * x.s.mean())
         if m != "Direct regression":
             b = A[(A.dataset == ds) & (A.method == "Direct regression")].set_index("case_id"); a = x.set_index("case_id"); ix = a.index.intersection(b.index)
             dl = (b.loc[ix].e - a.loc[ix].e).values; lo, hi = boot(dl, a.loc[ix].g.values); row.update(d=dl.mean(), lo=lo, hi=hi)

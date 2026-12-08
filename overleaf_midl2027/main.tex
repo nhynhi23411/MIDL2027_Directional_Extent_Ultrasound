@@ -186,7 +186,7 @@ with $\alpha=\mathrm{FP}_{\mathrm{dev}}(\text{Dice+BCE},0.5)$ (reference target)
 \begin{table}[ht]
 \floatconts
   {tab:main}
-  {\caption{First study: test results on lesion-positive images (mean over three seeds per image). Err.: mean relative maximum-Feret error; $\ge$20: percentage of images with error $\ge0.2$; Dice (\%); Miss: empty predictions per run. MMOTU is benchmark replication ($n=469$); BUSI $n=133$.}}
+  {\caption{First study: test results on lesion-positive images (mean over three seeds per image). Err.: mean relative maximum-Feret error; $\ge$20: percentage of lesions with error $\ge0.2$ (mean over seeds); Dice (\%); Miss: empty predictions per run. MMOTU is benchmark replication ($n=469$); BUSI $n=133$.}}
   {\begin{tabular}{llllrrr}
   \toprule
   Data & Model & Loss & Err. & $\ge$20 & Dice & Miss\\
@@ -261,7 +261,7 @@ On the 30 lesion-free BUSI test images, directional models predicted foreground 
 \end{figure}
 
 \paragraph{Direct regression is not a better route to the diameter.}
-\tableref{tab:reg} compares the regression baseline of \eqref{eq:reg} with diameters read from first-study masks. On MMOTU the baseline is worse than every mask-based reading (mean relative error 0.187 against 0.159--0.165; regression minus method $+0.022$ to $+0.028$, all intervals above zero, and $28.6\%$ of lesions with error $\ge20\%$ against $19.8$--$21.5\%$); the gap is concentrated in large lesions (pixel error $52.7$ against $30.4$--$32.8$). On BUSI the baseline (0.222) is indistinguishable from the mask-based readings (0.205--0.223; differences $-0.001$ to $+0.017$, intervals spanning zero). Direct supervision of the diameter therefore does not beat the segmentation route (size-group errors in Appendix~\ref{app:extra}, \tableref{tab:regsize}).
+\tableref{tab:reg} compares the regression baseline of \eqref{eq:reg} with diameters read from first-study masks. On MMOTU the baseline is worse than every mask-based reading (mean relative error 0.187 against 0.159--0.165; regression minus method $+0.022$ to $+0.028$, all intervals above zero, and $29.4\%$ of lesions with error $\ge20\%$ against $19.6$--$21.5\%$); the gap is concentrated in large lesions (pixel error $52.7$ against $30.4$--$32.8$). On BUSI the baseline (0.222) is indistinguishable from the mask-based readings (0.205--0.223; differences $-0.001$ to $+0.017$, intervals spanning zero). Direct supervision of the diameter therefore does not beat the segmentation route (size-group errors in Appendix~\ref{app:extra}, \tableref{tab:regsize}).
 
 \begin{table}[ht]
 \floatconts
@@ -271,17 +271,17 @@ On the 30 lesion-free BUSI test images, directional models predicted foreground 
   \toprule
   Data & Method & Err. & $\ge$20 & Px & Regr.\ $-$ method\\
   \midrule
-  \multirow{5}{*}{MMOTU} & Regression & 0.187 & 28.6 & 46.9 & -- \\
- & U-Net Dice+BCE & 0.162 & 21.3 & 37.4 & +0.026 [+0.011, +0.042] \\
- & U-Net directional & 0.160 & 21.5 & 37.3 & +0.028 [+0.012, +0.042] \\
- & DLv3+ Dice+BCE & 0.159 & 20.5 & 36.8 & +0.028 [+0.013, +0.044] \\
- & DLv3+ directional & 0.165 & 19.8 & 37.3 & +0.022 [+0.006, +0.038] \\
+  \multirow{5}{*}{MMOTU} & Regression & 0.187 & 29.4 & 46.9 & -- \\
+ & U-Net Dice+BCE & 0.162 & 21.5 & 37.4 & +0.026 [+0.011, +0.042] \\
+ & U-Net directional & 0.160 & 20.6 & 37.3 & +0.028 [+0.012, +0.042] \\
+ & DLv3+ Dice+BCE & 0.159 & 20.3 & 36.8 & +0.028 [+0.013, +0.044] \\
+ & DLv3+ directional & 0.165 & 19.6 & 37.3 & +0.022 [+0.006, +0.038] \\
 \midrule
-\multirow{5}{*}{BUSI} & Regression & 0.222 & 37.6 & 48.4 & -- \\
- & U-Net Dice+BCE & 0.215 & 32.3 & 50.4 & +0.007 [-0.036, +0.046] \\
- & U-Net directional & 0.205 & 23.3 & 45.9 & +0.017 [-0.030, +0.061] \\
- & DLv3+ Dice+BCE & 0.222 & 29.3 & 48.6 & -0.000 [-0.051, +0.044] \\
- & DLv3+ directional & 0.223 & 29.3 & 45.6 & -0.001 [-0.056, +0.042] \\
+\multirow{5}{*}{BUSI} & Regression & 0.222 & 36.8 & 48.4 & -- \\
+ & U-Net Dice+BCE & 0.215 & 29.3 & 50.4 & +0.007 [-0.036, +0.046] \\
+ & U-Net directional & 0.205 & 26.3 & 45.9 & +0.017 [-0.030, +0.061] \\
+ & DLv3+ Dice+BCE & 0.222 & 26.1 & 48.6 & -0.000 [-0.051, +0.044] \\
+ & DLv3+ directional & 0.223 & 26.3 & 45.6 & -0.001 [-0.056, +0.042] \\
   \bottomrule
   \end{tabular}}
 \end{table}
